@@ -1,0 +1,9 @@
+Before uploading the Google Drive folder, add these original files from your Windows project:
+1. runs/replay/20261208T160404Z/bronze/ (especially report.json and per-run JSON files)
+2. audit/audit.jsonl
+3. audit/audit.jsonl.head
+4. Full terminal output of the official `sentinel audit test` command
+5. Final exact commit SHA from `git rev-parse HEAD`
+6. Recorded 5–7 minute demo video
+
+The package includes the two terminal screenshots, but not the raw local audit/run artifacts or a recorded video because those files were not uploaded into this chat. Do not fabricate or substitute synthetic records.

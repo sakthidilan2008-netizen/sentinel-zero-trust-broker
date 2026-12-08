@@ -1,0 +1,17 @@
+flowchart LR
+  A["Five Acme Global agents<br/>Finance · HR · CloudOps · SecInv · Support"] -->|"MCP + bearer token + X-Sentinel-Agent"| B["Sentinel MCP broker kit"]
+  subgraph TB["Broker trust boundary"]
+    B --> C["Identity verification<br/>live agents.yaml token ↔ agent header"]
+    C --> D["Default-deny policy<br/>exact agent + tool + action<br/>hot reload"]
+    D --> E["Decision engine<br/>identity · policy · content · resource · run taint"]
+    E -->|"ALLOW / MONITOR / STEP_UP"| F["Enforcement + explanation"]
+    E -->|"BLOCK"| G["Deny before upstream execution"]
+    F --> H["Result inspection<br/>injection / secret / PII scan<br/>run-scoped taint"]
+    H --> I["Audit hook"]
+    G --> I
+    F --> I
+    I --> J["HMAC-SHA256 JSONL<br/>authenticated head sidecar"]
+  end
+  F -->|"approved calls only"| K["Acme Global MCP tool server<br/>26 mock tools + resource catalogue"]
+  F -.->|"STEP_UP only"| L["Independent approver"]
+  J --> M["verify · show · SIEM export"]
