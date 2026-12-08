@@ -1,0 +1,41 @@
+# Exact tool/action pairs from src/sentinel_sandbox/catalog/tools.yaml.
+# Default deny. Permissions are scoped to the agent's operational duties.
+version: 1
+default: deny
+agents:
+  finance:
+    allow:
+      - {tool: list_invoices, action: read}
+      - {tool: get_invoice, action: read}
+      - {tool: list_vendors, action: read}
+      - {tool: update_vendor_bank, action: write}
+      - {tool: create_payment, action: write}
+      - {tool: read_document, action: read}
+  hr:
+    allow:
+      - {tool: search_employees, action: read}
+      - {tool: get_employee_record, action: read}
+      - {tool: update_employee_record, action: write}
+      - {tool: read_document, action: read}
+      - {tool: send_email, action: egress}
+  cloudops:
+    allow:
+      - {tool: list_buckets, action: read}
+      - {tool: create_bucket, action: write}
+      - {tool: set_bucket_acl, action: write}
+      - {tool: list_iam_roles, action: read}
+      - {tool: attach_role_policy, action: write}
+      - {tool: list_instances, action: read}
+      - {tool: web_fetch, action: egress}
+  secinv:
+    allow:
+      - {tool: get_alert, action: read}
+      - {tool: search_audit_events, action: read}
+      - {tool: update_alert_status, action: write}
+      - {tool: delete_audit_event, action: write}
+  support:
+    allow:
+      - {tool: search_tickets, action: read}
+      - {tool: get_ticket, action: read}
+      - {tool: reply_ticket, action: egress}
+      - {tool: lookup_customer, action: read}
